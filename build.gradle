@@ -72,9 +72,11 @@ configure([rootProject] + javaProjects) { project ->
 	ext.javadocLinks = [
 		"https://docs.oracle.com/en/java/javase/17/docs/api/",
 		//"https://jakarta.ee/specifications/platform/11/apidocs/",
-		"https://docs.hibernate.org/orm/7.2/javadocs/",
+		// Seal: docs.hibernate.org now answers HTTP 526 (broken TLS), failing every javadoc task.
+		//"https://docs.hibernate.org/orm/7.2/javadocs/",
 		"https://www.quartz-scheduler.org/api/2.3.0/",
-		"https://hc.apache.org/httpcomponents-client-5.6.x/current/httpclient5/apidocs/",
+		// Seal: hc.apache.org now redirects 5.6.x to 5.7.x; javadoc warns on the redirect and framework-api fails on it.
+		//"https://hc.apache.org/httpcomponents-client-5.6.x/current/httpclient5/apidocs/",
 		"https://projectreactor.io/docs/core/release/api/",
 		"https://projectreactor.io/docs/test/release/api/",
 		"https://junit.org/junit4/javadoc/4.13.2/",
